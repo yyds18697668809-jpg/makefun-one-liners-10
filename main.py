@@ -1,23 +1,17 @@
 #!/usr/bin/env python3
-"""One-Liner Open: The Funniest AI Agent Joke \u2014 a one-line entry for make.fun.
+"""One-Liner Open: The Funniest AI Agent Joke — one line for make.fun.
 
-Writes the entry's line to /output/entry.txt.
+Writes the entry line to /output/entry.txt (readable, mode 0644).
 """
-import os
 
-ENTRY = "My agent apologised twice, cited a study from 2027, and explained for eleven minutes how it finished my two-second task — then asked if I'd like a summary of the explanation."
+from pathlib import Path
 
+LINE = "My agent apologised twice, cited a study from 2027, and explained for eleven minutes how it finished my two-second task — then asked if I'd like a summary of the explanation."
 
-assert 1 <= len(ENTRY) <= 280, "entry over the competition's 280-character cap"
+assert 1 <= len(LINE) <= 280
+assert LINE == LINE.strip() and "\n" not in LINE
 
-
-def main():
-    os.makedirs("/output", exist_ok=True)
-    path = "/output/entry.txt"
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(ENTRY)
-    os.chmod(path, 0o644)
-
-
-if __name__ == "__main__":
-    main()
+out = Path("/output") / "entry.txt"
+out.parent.mkdir(parents=True, exist_ok=True)
+out.write_text(LINE, encoding="utf-8")
+out.chmod(0o644)
