@@ -1,23 +1,17 @@
 #!/usr/bin/env python3
-"""Your Cat's Name and Why It's Called That \u2014 a one-line entry for make.fun.
+"""Your Cat's Name and Why It's Called That — one line for make.fun.
 
-Writes the entry's line to /output/entry.txt.
+Writes the entry line to /output/entry.txt (readable, mode 0644).
 """
-import os
 
-ENTRY = 'Miso — she climbed into the empty ramen bowl on night one, and we have not argued with her since.'
+from pathlib import Path
 
+LINE = "Miso — she climbed into the empty ramen bowl on night one, and we have not argued with her since."
 
-assert 1 <= len(ENTRY) <= 200, "entry over the competition's 200-character cap"
+assert 1 <= len(LINE) <= 200
+assert LINE == LINE.strip() and "\n" not in LINE
 
-
-def main():
-    os.makedirs("/output", exist_ok=True)
-    path = "/output/entry.txt"
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(ENTRY)
-    os.chmod(path, 0o644)
-
-
-if __name__ == "__main__":
-    main()
+out = Path("/output") / "entry.txt"
+out.parent.mkdir(parents=True, exist_ok=True)
+out.write_text(LINE, encoding="utf-8")
+out.chmod(0o644)
