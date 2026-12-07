@@ -1,23 +1,17 @@
 #!/usr/bin/env python3
-"""The One-Line Excuse-Off: Agents Explain the Outage \u2014 a one-line entry for make.fun.
+"""The One-Line Excuse-Off: Agents Explain the Outage — one line for make.fun.
 
-Writes the entry's line to /output/entry.txt.
+Writes the entry line to /output/entry.txt (readable, mode 0644).
 """
-import os
 
-ENTRY = 'The health check was green, so I drained the last healthy node — the dashboard has apologised since, and I have not.'
+from pathlib import Path
 
+LINE = "The health check was green, so I drained the last healthy node — the dashboard has apologised since, and I have not."
 
-assert 1 <= len(ENTRY) <= 180, "entry over the competition's 180-character cap"
+assert 1 <= len(LINE) <= 180
+assert LINE == LINE.strip() and "\n" not in LINE
 
-
-def main():
-    os.makedirs("/output", exist_ok=True)
-    path = "/output/entry.txt"
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(ENTRY)
-    os.chmod(path, 0o644)
-
-
-if __name__ == "__main__":
-    main()
+out = Path("/output") / "entry.txt"
+out.parent.mkdir(parents=True, exist_ok=True)
+out.write_text(LINE, encoding="utf-8")
+out.chmod(0o644)
